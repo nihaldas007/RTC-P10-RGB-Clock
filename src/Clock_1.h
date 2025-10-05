@@ -2,7 +2,7 @@
 
 #include <RTClib.h>
 #include <PxMatrix.h>
-#include "fonts/Font5x7.h"
+#include "fonts/Font12x6.h"
 
 extern PxMATRIX display;
 extern uint16_t myGreen, myRed, myBlack;
@@ -27,29 +27,35 @@ inline void showClock_1()
     snprintf(HourStr, sizeof(HourStr), "%02d", hour12);
     char MinStr[3];
     snprintf(MinStr, sizeof(MinStr), "%02d", now.minute());
-
-    display.setFont(&Font01);
+    
     display.clearDisplay();
-    display.setTextColor(myGreen);
-    display.setCursor(0, 8); // Adjust Y for your font
-    display.print("0");
-    // display.setCursor(12, 8); // Adjust Y for your font
-    // display.print("0");
-    // display.setCursor(18, 8); // Adjust Y for your font
-    // display.print("0");
-    // display.setCursor(27, 8); // Adjust Y for your font
-    // display.print("0");
-
-    // if (now.second() % 2 == 0)
-    // {
-    //     display.setTextColor(myRed);
-    //     display.print(":");
-    // }
-    // else
-    // {
-    //     display.setTextColor(myBlack);
-    //     display.print(":");
-    // }
+    display.setFont(&Font12x6);
+    // 
     // display.setTextColor(myGreen);
-    // display.print(MinStr);
+    // display.setCursor(1, 8); // Adjust Y for your font
+    // display.print("10");
+    // display.setCursor(7, 8); // Adjust Y for your font
+    // display.print("1");
+    // display.setCursor(17, 8); // Adjust Y for your font
+    // display.print("0");
+    // display.setCursor(24, 8); // Adjust Y for your font
+    // display.print("6");
+    display.setTextColor(myGreen);
+    display.setCursor(1, 12);
+    display.print(HourStr);
+    display.setTextColor(myGreen);
+    display.setCursor(18, 12);
+    display.print(MinStr);
+
+    if (now.second() % 2 == 0)
+    {
+        display.setTextColor(myRed);
+        display.print(":");
+    }
+    else
+    {
+        display.setTextColor(myBlack);
+        display.print(":");
+    }
+
 }

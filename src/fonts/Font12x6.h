@@ -2,7 +2,7 @@
 #include <Adafruit_GFX.h>
 
 // Bitmap data for '0' and '1'
-const uint8_t Font01Bitmaps[] PROGMEM = {
+const uint8_t Font12x6Bitmaps[] PROGMEM = {
     // '0' (6x12)
     0b11111111,
     0b11111100, 
@@ -115,24 +115,24 @@ const uint8_t Font01Bitmaps[] PROGMEM = {
 };
 
 // Glyph data for '0' and '1'
-const GFXglyph Font01Glyphs[] PROGMEM = {
+const GFXglyph Font12x6Glyphs[] PROGMEM = {
     // bitmapOffset, width, height, xAdvance, xOffset, yOffset
-    {0,   6,   12,   6,    1,   -6}, // '0'
-    {9,  6,   12,   6,    0,   -6}, // '1'
-    {18,  6,   12,   6,    2,   -6}, // '2'
-    {27,  6,   12,   6,    1,   -6}, // '3'
-    {36,  6,   12,   6,    0,   -6}, // '4'
-    {45,  6,   12,   6,    0,   -6}, // '5'
-    {54,  6,   12,   6,    0,   -6},  // '6'
-    {63,  6,   12,   6,    3,   -6},  // '7'
-    {72,  6,   12,   6,    2,   -6},  // '8'
-    {81,  6,   12,   6,    1,   -6}   // '9'
+    {0,   6,   12,   7,    0,   -10}, // '0'
+    {9,  6,   12,   7,    0,   -10}, // '1'
+    {18,  6,   12,   7,    0,   -10}, // '2'
+    {27,  6,   12,   7,    0,   -10}, // '3'
+    {36,  6,   12,   7,    0,   -10}, // '4'
+    {45,  6,   12,   7,    0,   -10}, // '5'
+    {54,  6,   12,   7,    0,   -10},  // '6'
+    {63,  6,   12,   7,    0,   -10},  // '7'
+    {72,  6,   12,   7,    0,   -10},  // '8'
+    {81,  6,   12,   7,    0,   -10}   // '9'
 };
 
 // Font structure
-const GFXfont Font01 PROGMEM = {
-    (uint8_t *)Font01Bitmaps,
-    (GFXglyph *)Font01Glyphs,
+const GFXfont Font12x6 PROGMEM = {
+    (uint8_t *)Font12x6Bitmaps,
+    (GFXglyph *)Font12x6Glyphs,
     0x30, 0x39, 12 // ASCII 0x30='0' to 0x31='1'
 };
 

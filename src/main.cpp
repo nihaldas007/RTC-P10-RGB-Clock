@@ -56,6 +56,7 @@ void setup()
   display.begin(4);
   display.setScanPattern(ZAGZIG);
   display.clearDisplay();
+  display.setBrightness(100);
   display_update_enable(true);
 }
 
